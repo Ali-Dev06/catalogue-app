@@ -1,0 +1,26 @@
+<div class="contact-container">
+  <h1>✉️ Contactez-nous</h1>
+  <p class="subtitle">Une question ? Nous vous répondons dans les 24h.</p>
+
+  @if (erreur) {
+    <div class="erreur">⚠️ {{ erreur }}</div>
+  }
+
+  <div class="contact-form">
+    <div class="form-row">
+      <label>Nom complet</label>
+      <input [(ngModel)]="nom" placeholder="Votre nom" />
+    </div>
+    <div class="form-row">
+      <label>Email</label>
+      <input [(ngModel)]="email" type="email" placeholder="votre@email.com" />
+    </div>
+    <div class="form-row">
+      <label>Message</label>
+      <textarea [(ngModel)]="message" rows="5" placeholder="Votre message..."></textarea>
+    </div>
+    <div class="form-actions">
+      <button (click)="envoyer()" class="btn-envoyer">📤 Envoyer</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="detail-container">
+  <a routerLink="/produits" class="btn-retour">← Retour au catalogue</a>
+
+  @if (produit) {
+    <div class="fiche-produit">
+
+      <div class="fiche-header">
+        <span class="categorie-badge">{{ produit.categorie }}</span>
+        @if (produit.enStock) {
+          <span class="stock-badge stock-ok">✅ En stock</span>
+        } @else {
+          <span class="stock-badge stock-rupture">❌ Rupture</span>
+        }
+      </div>
+
+      <h1>{{ produit.nom }}</h1>
+      <p class="description">{{ produit.description }}</p>
+
+      <div class="prix-section">
+        <span class="prix">{{ produit.prix | currency:'MAD':'code':'1.0-0' }}</span>
+        <button class="btn-ajouter" [disabled]="!produit.enStock">
+          🛒 Ajouter au panier
+        </button>
+      </div>
+
+    </div>
+  } @else {
+    <div class="not-found">
+      <h2>❌ Produit introuvable</h2>
+      <p>Aucun produit avec l'identifiant : <strong>{{ id }}</strong></p>
+      <a routerLink="/produits" class="btn-retour">Voir tous les produits</a>
+    </div>
+  }
+</div>

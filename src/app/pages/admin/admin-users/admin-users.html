@@ -1,0 +1,33 @@
+<h2>👥 Gestion des utilisateurs</h2>
+<p class="subtitle">{{ users.length }} utilisateur(s) enregistré(s)</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>#</th><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (u of users; track u.id) {
+      <tr>
+        <td>{{ u.id }}</td>
+        <td><strong>{{ u.nom }}</strong></td>
+        <td>{{ u.email }}</td>
+        <td>
+          @if (u.role === 'admin') {
+            <span class="badge admin">🛡️ Admin</span>
+          } @else {
+            <span class="badge user">👤 User</span>
+          }
+        </td>
+        <td>
+          @if (u.actif) {
+            <span class="badge actif">✅ Actif</span>
+          } @else {
+            <span class="badge inactif">❌ Inactif</span>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

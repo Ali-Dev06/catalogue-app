@@ -1,0 +1,16 @@
+<nav class="navbar">
+  <span class="logo">🛍️ CatalogueApp</span>
+
+  <a routerLink="/accueil"  routerLinkActive="actif" [routerLinkActiveOptions]="{exact: true}">🏠 Accueil</a>
+  <a routerLink="/produits" routerLinkActive="actif">📦 Produits</a>
+  <a routerLink="/contact"  routerLinkActive="actif">✉️ Contact</a>
+  <a routerLink="/admin"    routerLinkActive="actif">⚙️ Admin</a>
+
+  <div class="navbar-right">
+    @if (authService.estConnecte()) {
+      <span class="user-badge">👤 {{ authService.getUtilisateur() }}</span>
+    } @else {
+      <a routerLink="/login" routerLinkActive="actif" class="btn-login">🔑 Connexion</a>
+    }
+  </div>
+</nav>

@@ -1,0 +1,27 @@
+<h2>📦 Gestion des produits</h2>
+<p class="subtitle">{{ produits.length }} produit(s) dans le catalogue</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>#</th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Stock</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (p of produits; track p.id) {
+      <tr>
+        <td>{{ p.id }}</td>
+        <td><strong>{{ p.nom }}</strong></td>
+        <td><span class="cat-badge">{{ p.categorie }}</span></td>
+        <td class="prix">{{ p.prix | currency:'MAD':'code':'1.0-0' }}</td>
+        <td>
+          @if (p.enStock) {
+            <span class="stock-badge ok">✅ En stock</span>
+          } @else {
+            <span class="stock-badge rupture">❌ Rupture</span>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

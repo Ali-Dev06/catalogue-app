@@ -1,0 +1,29 @@
+<div class="login-wrapper">
+  <div class="login-container">
+
+    <div class="login-logo">🔑</div>
+    <h1>Connexion</h1>
+    <p class="login-subtitle">Accédez à votre espace administration</p>
+
+    @if (erreur) {
+      <div class="erreur">⚠️ {{ erreur }}</div>
+    }
+
+    <div class="form-row">
+      <label>Adresse email</label>
+      <input [(ngModel)]="email" type="email" placeholder="admin@example.com" />
+    </div>
+
+    <div class="form-row">
+      <label>Mot de passe</label>
+      <input [(ngModel)]="password" type="password" placeholder="••••••••" />
+    </div>
+
+    <div class="login-actions">
+      <button (click)="connecter()" class="btn-connecter">🔑 Se connecter</button>
+      <button (click)="annuler()"   class="btn-annuler">Annuler</button>
+    </div>
+
+    <p class="login-hint">Essayez n'importe quel email/mot de passe pour tester.</p>
+  </div>
+</div>
